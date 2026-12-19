@@ -1,5 +1,8 @@
 # 🔧 Orçamentaria Express — Mecânica
 
+[![PHP - sintaxe](https://github.com/domgaga79/mecanica/actions/workflows/php-lint.yml/badge.svg)](https://github.com/domgaga79/mecanica/actions/workflows/php-lint.yml)
+
+
 Sistema web de **orçamentos profissionais para oficinas mecânicas e centros automotivos**, desenvolvido pela **Bacuri Digital**.
 
 A plataforma organiza o fluxo comercial da oficina: criação da proposta, catálogo de produtos/serviços, geração de PDF, compartilhamento, aprovação eletrônica e acompanhamento de conversão.
@@ -128,3 +131,7 @@ docs/
 **Orçamentaria Express** é um produto da **Bacuri Digital**.
 
 © 2026 Bacuri Digital. Todos os direitos reservados.
+
+## Validação automatizada
+
+O workflow [PHP lint](.github/workflows/php-lint.yml) verifica a sintaxe dos arquivos PHP versionados com PHP 8.4. Não executa o sistema, não acessa bancos e não faz deploy. A validação funcional e a compatibilidade com o ambiente de hospedagem são etapas separadas.
