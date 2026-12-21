@@ -1,14 +1,6 @@
 <?php
 
-// ORCAMENTARIA_DEMO_V52
-if (session_status() !== PHP_SESSION_ACTIVE) {
-    session_start();
-}
 
-if (!empty($_SESSION['orcamentaria_demo'])) {
-    http_response_code(403);
-    exit('Operacao indisponivel na demonstracao.');
-}
 
 /**
  * PDF do orçamento
@@ -20,6 +12,12 @@ if (!empty($_SESSION['orcamentaria_demo'])) {
 
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../core/auth.php';
+// ORCAMENTARIA_DEMO_V53
+if (!empty($_SESSION['orcamentaria_demo'])) {
+    http_response_code(403);
+    exit('Operacao indisponivel na demonstracao.');
+}
+
 require_once __DIR__ . '/../vendor/autoload.php';
 
 use Dompdf\Dompdf;
@@ -152,6 +150,14 @@ try {
 
     if (!$orc) {
         pdf_responder_erro('Orçamento não encontrado.');
+    }
+
+    // ORCAMENTARIA_DEMO_V54
+    if ($acessoPublico && (int)$orc['empresa_id'] === 23) {
+        pdf_responder_erro(
+            'PDF publico indisponivel na demonstracao.',
+            403
+        );
     }
 
     if (($orc['empresa_status'] ?? '') !== 'ativa') {

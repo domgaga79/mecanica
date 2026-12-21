@@ -172,6 +172,14 @@ if (!empty($_SESSION['orcamentaria_demo'])) {
 
     $orcamentoId = (int)$orcamento['id'];
     $empresaOrcamentoId = (int)$orcamento['empresa_id'];
+// ORCAMENTARIA_DEMO_V54
+if ($modoPublico && $empresaOrcamentoId === 23) {
+    responder_json([
+        'ok'=>false,
+        'erro'=>'Link publico indisponivel na demonstracao.'
+    ],403);
+}
+
 
     // ================= AUTO STATUS PÚBLICO =================
     // Quando o cliente abre o orçamento por token pela primeira vez, muda de enviado para visualizado.

@@ -18,6 +18,18 @@ error_reporting(0);
 date_default_timezone_set('America/Bahia');
 
 require_once __DIR__ . '/../../config/db.php';
+// ORCAMENTARIA_DEMO_V54
+require_once __DIR__ . '/../../core/auth.php';
+
+if (!empty($_SESSION['orcamentaria_demo'])) {
+    http_response_code(403);
+    echo json_encode([
+        'ok'=>false,
+        'erro'=>'Operacao indisponivel na demonstracao.'
+    ]);
+    exit;
+}
+
 
 function resposta_publica($ok, array $dados = [], int $httpCode = 200): void
 {
