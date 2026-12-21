@@ -1,0 +1,84 @@
+.orc-theme-toggle {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    width:100%;
+    padding:9px 12px;
+    margin:12px 0;
+    border:1px solid #cbd5e1;
+    border-radius:10px;
+    background:#f8fafc;
+    color:#334155;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+html[data-orc-theme="dark"] {
+    color-scheme:dark;
+    --color-white:#1e293b;
+    --color-black:#f8fafc;
+    --color-gray-50:#243247;
+    --color-gray-100:#0f172a;
+    --color-gray-200:#334155;
+    --color-gray-300:#475569;
+    --color-gray-400:#94a3b8;
+    --color-gray-500:#a8b5c7;
+    --color-gray-600:#cbd5e1;
+    --color-gray-700:#dbe4ef;
+    --color-gray-800:#e2e8f0;
+    --color-gray-900:#f8fafc;
+    --color-slate-100:#243247;
+    --color-slate-600:#cbd5e1;
+    --color-slate-800:#e2e8f0;
+}
+
+html[data-orc-theme="dark"] body {
+    background:#0f172a;
+    color:#e2e8f0;
+}
+
+html[data-orc-theme="dark"] :is(
+    input,select,textarea
+) {
+    background-color:#172033;
+    color:#e2e8f0;
+    border-color:#475569;
+}
+
+html[data-orc-theme="dark"] .orc-theme-toggle {
+    background:#334155;
+    border-color:#475569;
+    color:#f8fafc;
+}
+
+html[data-orc-theme="dark"] .layout-brand-logo {
+    background:#fff;
+    border-radius:8px;
+    padding:5px;
+}
+
+html[data-orc-theme="dark"] #overlay {
+    background:rgba(0,0,0,.65);
+}
+
+html[data-orc-theme="dark"] .text-white {
+    color:#fff;
+}
+
+html[data-orc-theme="dark"] .orc-demo-notice {
+    background:#172554;
+    border-color:#1d4ed8;
+    color:#bfdbfe;
+}
+
+.orc-demo-notice {
+    margin:0 0 16px;
+    padding:10px 14px;
+    border:1px solid #bfdbfe;
+    border-radius:10px;
+    background:#eff6ff;
+    color:#1e40af;
+    font-size:13px;
+}

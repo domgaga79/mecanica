@@ -1,4 +1,15 @@
 <?php
+
+// ORCAMENTARIA_DEMO_V52
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_start();
+}
+
+if (!empty($_SESSION['orcamentaria_demo'])) {
+    http_response_code(403);
+    exit('Operacao indisponivel na demonstracao.');
+}
+
 $isHttps = (
     (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ||
     (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https')
@@ -12,7 +23,7 @@ if (session_status() === PHP_SESSION_NONE) {
         'httponly' => true,
         'samesite' => 'Lax'
     ]);
-    session_start();
+    if (session_status() !== PHP_SESSION_ACTIVE) { session_start(); }
 }
 
 require_once __DIR__ . '/../vendor/autoload.php';

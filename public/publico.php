@@ -1,4 +1,15 @@
 <?php
+
+// ORCAMENTARIA_DEMO_V52
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_start();
+}
+
+if (!empty($_SESSION['orcamentaria_demo'])) {
+    http_response_code(403);
+    exit('Operacao indisponivel na demonstracao.');
+}
+
 require_once __DIR__ . '/../config/db.php';
 
 $t = trim($_GET['t'] ?? '');
@@ -43,6 +54,12 @@ if (($orc['empresa_status'] ?? '') !== 'ativa') {
 }
 
 $empresa_id = (int)$orc['empresa_id'];
+
+// ORCAMENTARIA_DEMO_V1
+if ($empresa_id === 23) {
+    http_response_code(403);
+    exit('Compartilhamento publico indisponivel na demonstracao.');
+}
 
 // ================= EMPRESA =================
 $emp = [

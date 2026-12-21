@@ -183,6 +183,7 @@ function usuario_id(){
 
 // ================= AUTH =================
 function checkAuth(){
+    orc_demo_guard();
     if (empty($_SESSION['user_id'])) {
         auth_response_unauthenticated(false);
     }
@@ -193,6 +194,7 @@ function checkAuth(){
 }
 
 function checkAuthApi(){
+    orc_demo_guard();
     if (empty($_SESSION['user_id'])) {
         auth_response_unauthenticated(true);
     }
@@ -288,4 +290,78 @@ function isBacuriAdmin(): bool {
     $stmt->execute([$empresaAtual]);
 
     return (string)$stmt->fetchColumn() === 'bacuri-digital';
+}
+
+// ORCAMENTARIA_DEMO_V2
+function orc_demo_guard(): void {
+
+    if (empty($_SESSION['orcamentaria_demo'])) {
+        return;
+    }
+
+    if (!is_file(dirname(__DIR__).'/.demo-enabled') ||
+        (int)($_SESSION['empresa_id'] ?? 0) !== 23 ||
+        (int)($_SESSION['user_id'] ?? 0) !== 18) {
+
+        auth_destroy_session();
+        http_response_code(403);
+        exit('Demonstracao indisponivel.');
+    }
+
+    $allowed = [
+        '/index.php',
+        '/pages/orcamentos.php',
+        '/api/dashboard.php',
+        '/api/clientes.php',
+        '/api/produtos.php',
+        '/api/orcamentos_listar.php',
+        '/api/orcamento_detalhe.php',
+        '/api/autocomplete.php',
+        '/logout.php'
+    ];
+
+    $path = parse_url(
+        $_SERVER['REQUEST_URI'] ?? '',
+        PHP_URL_PATH
+    );
+
+    if (!in_array($path,$allowed,true) ||
+        !in_array(
+            $_SERVER['REQUEST_METHOD'] ?? '',
+            ['GET','HEAD'],
+            true
+        )) {
+
+        auth_response_forbidden(
+            'Operacao indisponivel na demonstracao.'
+        );
+    }
+
+    foreach (['empresa_id','empresaId','tenant_id'] as $key) {
+        if (isset($_GET[$key]) &&
+            (!is_scalar($_GET[$key]) ||
+             (string)$_GET[$key] !== '23')) {
+
+            auth_response_forbidden(
+                'Empresa indisponivel na demonstracao.'
+            );
+        }
+    }
+
+    $pdo = auth_pdo();
+
+    try {
+        if (!$pdo ||
+            $pdo->exec(
+                'SET SESSION TRANSACTION READ ONLY'
+            ) === false) {
+
+            throw new RuntimeException(
+                'Protecao PDO indisponivel.'
+            );
+        }
+    } catch (Throwable $e) {
+        http_response_code(503);
+        exit('Demonstracao temporariamente indisponivel.');
+    }
 }

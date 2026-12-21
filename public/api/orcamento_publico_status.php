@@ -105,6 +105,23 @@ try {
     }
 
     $empresa_id   = (int)$orc['empresa_id'];
+
+// ORCAMENTARIA_DEMO_V1
+if ($empresa_id === 23) {
+    if ($pdo->inTransaction()) {
+        $pdo->rollBack();
+    }
+
+    http_response_code(403);
+    header('Content-Type: application/json; charset=utf-8');
+
+    echo json_encode([
+        'success' => false,
+        'message' => 'Operacao indisponivel na demonstracao.'
+    ]);
+
+    exit;
+}
     $orcamento_id = (int)$orc['id'];
     $statusAtual  = (string)$orc['status'];
 

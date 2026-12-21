@@ -62,6 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $erro = 'Empresa suspensa. Entre em contato com o suporte.';
         } elseif ($user && !empty($user['senha_hash']) && password_verify($senha, $user['senha_hash'])) {
             session_regenerate_id(true);
+        unset($_SESSION['orcamentaria_demo']);
 
             $empresaStatus = $user['empresa_status'] ?? null;
             unset($user['senha_hash'], $user['empresa_status']);
@@ -159,6 +160,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </a>
       </form>
 
+
+      <?php if (
+          is_file(dirname(__DIR__).'/.demo-enabled') &&
+          empty($_SESSION['user_id'])
+      ): ?>
+
+        <?php $_SESSION['demo_csrf'] ??=
+            bin2hex(random_bytes(32)); ?>
+
+        <form method="POST"
+              action="/demo_login.php"
+              class="login-actions"
+              id="orc-demo-form">
+
+            <input type="hidden"
+                   name="demo_csrf"
+                   value="<?= htmlspecialchars(
+                       $_SESSION['demo_csrf'],
+                       ENT_QUOTES,
+                       'UTF-8'
+                   ) ?>">
+
+            <button type="submit"
+                    class="login-google-button"
+                    style="width:100%;cursor:pointer;margin-top:12px;background:#1d4ed8;color:#fff;border-color:#1d4ed8">
+                Experimentar demonstração
+            </button>
+
+        </form>
+
+      <?php endif; ?>
+
       <p class="login-footnote">Acesse sua conta para criar, acompanhar e enviar orçamentos.</p>
   </section>
 </main>
@@ -223,5 +256,29 @@ document.querySelectorAll('a').forEach(link => {
     });
 });
 </script>
+
+<?php
+// ORCAMENTARIA_DEMO_V5
+if (
+    ($_GET['demo'] ?? '') === '1' &&
+    empty($_SESSION['user_id']) &&
+    in_array(
+        $_SERVER['HTTP_SEC_FETCH_SITE'] ?? '',
+        ['same-origin','same-site','none'],
+        true
+    )
+):
+?>
+<script>
+(function () {
+    const form = document.getElementById('orc-demo-form');
+
+    if (form) {
+        form.requestSubmit();
+    }
+})();
+</script>
+<?php endif; ?>
+
 </body>
 </html>

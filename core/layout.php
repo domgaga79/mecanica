@@ -291,6 +291,9 @@ img {
 }
 </style>
 
+<link rel="stylesheet"
+      href="/assets/css/orc-theme-v4.css?v=4">
+<script src="/assets/js/orc-theme-v4.js?v=4"></script>
 </head>
 
 <body class="bg-gray-100">
@@ -335,7 +338,14 @@ img {
 
         </div>
         
-        <nav class="flex flex-col gap-1 md:gap-0.5">
+        <button type="button"
+        id="orc-theme-toggle"
+        class="orc-theme-toggle"
+        aria-pressed="false">
+    Tema escuro
+</button>
+
+<nav class="flex flex-col gap-1 md:gap-0.5">
             <?php foreach ($navItems as $item): ?>
                 <?php layout_nav_link((string)$item['href'], (string)$item['label'], (string)$item['emoji']); ?>
             <?php endforeach; ?>
@@ -400,6 +410,14 @@ img {
         </header>
 
         <main class="p-4 md:p-6 pb-28 md:pb-6">
+
+<?php if (!empty($_SESSION['orcamentaria_demo'])): ?>
+    <div class="orc-demo-notice">
+        <strong>Modo demonstração</strong>
+        — Explore os dados fictícios.
+        Alterações e envios estão desativados.
+    </div>
+<?php endif; ?>
 
 <?php
 }

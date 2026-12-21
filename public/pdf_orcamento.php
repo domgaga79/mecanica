@@ -1,4 +1,15 @@
 <?php
+
+// ORCAMENTARIA_DEMO_V52
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_start();
+}
+
+if (!empty($_SESSION['orcamentaria_demo'])) {
+    http_response_code(403);
+    exit('Operacao indisponivel na demonstracao.');
+}
+
 /**
  * PDF do orçamento
  *

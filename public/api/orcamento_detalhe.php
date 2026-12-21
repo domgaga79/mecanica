@@ -50,6 +50,18 @@ try {
     $token = trim((string)($_GET['t'] ?? $_GET['token'] ?? ''));
 
     $modoPublico = $token !== '';
+
+// ORCAMENTARIA_DEMO_V31
+if (!empty($_SESSION['orcamentaria_demo'])) {
+    checkAuthApi();
+
+    if ($modoPublico) {
+        responder_json([
+            'ok' => false,
+            'erro' => 'Acesso por token indisponivel na demonstracao.'
+        ], 403);
+    }
+}
     $empresaLogadaId = 0;
 
     if (!$modoPublico) {
