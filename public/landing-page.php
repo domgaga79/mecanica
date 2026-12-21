@@ -1366,6 +1366,19 @@ $ogImage = $siteUrl . '/imagens/orcamentaria_express.png';
           }
         }
     </style>
+<style id="bacuri-topo-v11">
+@media screen {
+ .hero {padding-top:16px;padding-bottom:clamp(22px,3vw,42px)}
+ .hero .hero-grid {align-items:start}
+ .hero h1 {font-size:clamp(2rem,3.65vw,3.45rem);line-height:1.07;letter-spacing:-.04em;margin:12px 0 0;overflow-wrap:break-word}
+ .hero h1 + p {font-size:clamp(1rem,1.22vw,1.125rem);line-height:1.52;margin:14px 0 0}
+ 
+}
+@media screen and (max-width:760px){
+ .hero h1 {font-size:clamp(1.75rem,7.6vw,2.3rem);line-height:1.1}
+ .hero h1 + p {font-size:1rem}
+}
+</style>
 </head>
 <body>
 <header class="site-header">
