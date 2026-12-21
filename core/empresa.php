@@ -9,6 +9,31 @@ function resolverEmpresa($pdo){
         session_start();
     }
 
+    // ORCAMENTARIA_DEMO_V1
+    if (!empty($_SESSION['orcamentaria_demo'])) {
+        if ((int)($_SESSION['empresa_id'] ?? 0) !== 23) {
+            http_response_code(403);
+            exit('Sessao demonstrativa invalida.');
+        }
+
+        $stmt = $pdo->prepare(
+            "SELECT * FROM empresas
+             WHERE id=23
+             AND slug='orcamentaria-demo'
+             AND status='ativa'"
+        );
+
+        $stmt->execute();
+        $empresa = $stmt->fetch();
+
+        if (!$empresa) {
+            http_response_code(403);
+            exit('Demonstracao indisponivel.');
+        }
+
+        return $empresa;
+    }
+
     $host = $_SERVER['HTTP_HOST'] ?? '';
     $host = str_replace('www.', '', $host);
     $host = explode(':', $host)[0];

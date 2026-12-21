@@ -1,5 +1,16 @@
 <?php
-session_start();
+
+// ORCAMENTARIA_DEMO_V52
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_start();
+}
+
+if (!empty($_SESSION['orcamentaria_demo'])) {
+    http_response_code(403);
+    exit('Operacao indisponivel na demonstracao.');
+}
+
+if (session_status() !== PHP_SESSION_ACTIVE) { session_start(); }
 require_once __DIR__ . '/../config/db.php';
 
 $erro = null;
