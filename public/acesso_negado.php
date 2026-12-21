@@ -2,6 +2,21 @@
 require_once __DIR__ . '/../core/auth.php';
 require_once __DIR__ . '/../core/layout.php';
 
+// ORCAMENTARIA_DEMO_V54
+if (!empty($_SESSION['orcamentaria_demo'])) {
+    http_response_code(403);
+    echo '<!doctype html><html lang="pt-BR">';
+    echo '<meta charset="utf-8">';
+    echo '<meta name="viewport" content="width=device-width,initial-scale=1">';
+    echo '<title>Acesso restrito</title>';
+    echo '<body style="font-family:system-ui;padding:32px">';
+    echo '<h1>Acesso restrito</h1>';
+    echo '<p>O ambiente demonstrativo permite somente consultas.</p>';
+    echo '<a href="/index.php">Voltar ao painel</a>';
+    echo '</body></html>';
+    exit;
+}
+
 checkAuth();
 
 $motivo = trim((string)($_GET['motivo'] ?? ''));
