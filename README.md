@@ -7,6 +7,8 @@ Sistema web de **orçamentos profissionais para oficinas mecânicas e centros au
 
 A plataforma organiza o fluxo comercial da oficina: criação da proposta, catálogo de produtos/serviços, geração de PDF, compartilhamento, aprovação eletrônica e acompanhamento de conversão.
 
+[Abrir a Orçamentaria](https://mecanica.bacuridigital.com/) e selecionar **Experimentar demonstração** para ver a lista de orçamentos.
+
 🌐 **Apresentação:** https://www.mecanica.bacuridigital.com/landing-page.php
 
 > Os screenshots abaixo usam **dados demonstrativos** para não expor clientes, telefones, valores ou tokens reais.
